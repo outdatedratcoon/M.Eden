@@ -1,27 +1,27 @@
 # XENOMORPH: GENESIS
 
-A mobile-first colony simulation prototype, developed on its own branch inside M.Eden.
+A mobile-first 3D colony-evolution prototype, maintained on the `xenomorph-genesis` branch of M.Eden.
 
-## Run
-Open `index.html` in a modern browser or deploy this folder as a static site. No dependencies or build step required.
+## Run locally
+Serve this folder with any static HTTP server (ES modules and import maps require HTTP rather than opening the file directly), then open `projects/xenomorph-genesis/` in a recent browser. Three.js is loaded from jsDelivr, so the first launch needs an internet connection. WebGL must be enabled.
 
-## Included
-- Responsive touch-first colony map.
-- Independent organism needs, goals, traits, energy, health and stress.
-- Episodic memories and evolving social bonds.
-- Queen/worker/hunter/drone roles; colony signals influence but do not directly puppet decisions.
-- Basic inherited genetic traits, colony growth, biomass and hive expansion.
-- Four authored planet regions, exploration knowledge and local browser saves.
+## Current build
+- Real-time Three.js 3D cavern scene with procedural rock formations, crystals, lighting, fog, and touch/mouse orbit controls.
+- Individual organisms have independent needs, utility-scored priorities, energy, hunger, stress, health, personality traits, episodic memories and social bonds.
+- Organisms can choose to forage, eat, rest, recover, explore, socialize, guard, care for young, or respond to the Queen.
+- Colony reproduction inherits genome values from a high-fitness survivor with mutation; survival and environmental pressure affect fitness.
+- Five biome archetypes, authored lore, environmental threat/oxygen/temperature changes, frontier surveying and hive expansion.
+- Local autosave, manual save, and capped offline progression.
 
-## Current limits
-This is a 2D systems prototype. The creature cognition is a lightweight simulation, not human-level intelligence or an LLM per organism. Planet regions are authored starting points, not an infinite universe generator. 3D models, animation, sound, advanced procedural ecology, cloud saves and full persistent offline-time simulation remain future work.
+## Honest limitations
+This is still an early simulation prototype, not a finished Alien franchise game. Creature decision-making is a transparent utility-based simulation, not human-level intelligence or a separate language model per creature. The worlds are a small authored set of biome templates with procedural scene dressing, not an infinite universe. The 3D creatures are procedural primitive models, not final production-quality organic meshes. No multiplayer, cloud saves, audio, cinematic story campaign, or full canon licensing is included.
 
-## Design pillars
-1. The colony is a society, not a unit selection screen.
-2. Organisms have private needs and may reinterpret or ignore signals.
-3. Memory and relationships shape later behavior.
-4. Evolution emerges from inherited variation and environmental pressure.
-5. The universe's lore is discovered through exploration rather than delivered only through exposition.
+## Next engineering milestones
+1. Add pathfinding and spatial ecology with resource patches, nests, hazards and prey populations.
+2. Build richer skeletal creature rigs, procedural animation, audio and cinematic camera work.
+3. Add persistent world generation with seed-based continents, climate, caves and ecosystem food webs.
+4. Add measurable evolutionary selection, population genetics, speciation and long-term lineage records.
+5. Add accessibility, performance profiling on real iPhones, automated tests and a deployment workflow.
 
-## GitHub Pages
-In repository Settings → Pages, choose deploy from branch, branch `xenomorph-genesis`, and folder `/ (root)` only if publishing this subfolder from a dedicated repository. For this monorepo, configure a workflow or move/copy this project to a standalone repository before Pages deployment.
+## Notes
+The project is an unofficial fan-inspired prototype. Xenomorph and Alien franchise names/designs belong to their respective rights holders.
