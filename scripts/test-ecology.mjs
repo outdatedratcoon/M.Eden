@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {environmentalDamage,foodForPrey,selectPreySpecies} from "../ecology.js";
+import {environmentalDamage,foodForPrey,selectBreedingPair,selectPreySpecies} from "../ecology.js";
 
 assert.ok(foodForPrey("grazer",.9,0)>foodForPrey("grazer",.2,0),"Grazers must benefit from plant cover");
 assert.ok(Math.abs(foodForPrey("burrower",.5,0)-.01375)<1e-10,"Burrower food must follow its plant-based detritus niche");
@@ -23,3 +23,17 @@ const heat={oxygen:20.8,temperature:34};
 assert.ok(environmentalDamage({resist:.5,adapt:.9},heat)<environmentalDamage({resist:.5,adapt:.1},heat),"Adaptation genes must reduce thermal damage");
 assert.ok(environmentalDamage({resist:0,adapt:0},{oxygen:12,temperature:34})>0,"Harsh environments must cause measurable damage");
 console.log("Environmental selection tests passed: resistance and adaptation reduce habitat stress.");
+
+const breeders=[
+  {id:1,fitness:10,genes:{adapt:.1,sense:.1,resist:.1,social:.1,metabolism:.1,size:.1}},
+  {id:2,fitness:9,genes:{adapt:.9,sense:.9,resist:.9,social:.9,metabolism:.9,size:.9}},
+  {id:3,fitness:1,genes:{adapt:.5,sense:.5,resist:.5,social:.5,metabolism:.5,size:.5}}
+];
+const [selectedParent,selectedMate]=selectBreedingPair(breeders,0,.99);
+assert.equal(selectedParent.id,1,"Breeding selection should favor the fitter parent");
+assert.equal(selectedMate.id,2,"Mate selection should favor genetic distance within the selected pool");
+assert.notEqual(selectedParent.id,selectedMate.id,"Two available breeders should not self-pair");
+const [onlyParent,onlyMate]=selectBreedingPair([breeders[0]],0,0);
+assert.equal(onlyParent.id,onlyMate.id,"A single eligible breeder should safely self-pair");
+assert.deepEqual(selectBreedingPair([],0,0),[null,null],"An empty breeding pool should return no parents");
+console.log("Breeding tests passed: fitness selection, genetic diversity and safe fallback.");
