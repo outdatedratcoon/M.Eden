@@ -3,11 +3,11 @@
 A mobile-first 3D colony and ecosystem simulation prototype.
 
 ## Run locally
-Serve the repository root with any static HTTP server (ES modules and import maps require HTTP rather than opening the file directly), then open `/` in a recent browser. Three.js is loaded from jsDelivr, so 3D rendering needs an internet connection and WebGL. If that renderer cannot load, the colony simulation now continues in a 2D-free simulation mode instead of failing to start.
+Serve the repository root with any static HTTP server (ES modules and import maps require HTTP rather than opening the file directly), then open `/` in a recent browser. Three.js is loaded from jsDelivr, so 3D rendering needs an internet connection and WebGL. If that renderer cannot load, the colony simulation now continues in a simulation-only mode instead of failing to start.
 
 ## Current build: 0.8 — Species Niches & Carrion Food Web
 - GitHub Actions runs JavaScript syntax, source-integrity and deterministic ecology unit tests on pushes and pull requests.
-- Real-time Three.js cavern scene with procedural rock formations, crystals, lighting, fog, orbit controls, selectable colony organisms, distinct fauna models and detailed egg pods.
+- Real-time Three.js cavern scene with procedural rock formations, crystals, lighting, fog, orbit controls, selectable colony organisms, distinct fauna models, animated creature tails and detailed egg pods.
 - Individual organisms track needs, utility-scored priorities, energy, hunger, stress, health, personality traits, episodic memories, relationships and inherited genome values.
 - Workers forage; hunters pursue prey; three wild fauna species (grazers, burrowers and scavengers) have distinct diets, energy, movement and threat-response profiles; scavengers consume carrion, while reproduction responds to plant cover, rainfall, carrion availability and species-specific population limits.
 - Plant cover responds to rainfall and grazer pressure. Carrion accumulates after deaths and is consumed by scavengers. Prey populations are constrained by habitat capacity, energy, age, and species-specific food niches. Successful hunts feed hunters and contribute to fitness.
