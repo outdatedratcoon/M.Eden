@@ -1,0 +1,9 @@
+{
+  "name": "xenomorph-genesis",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check game.js && node --check world3d.js"
+  }
+}
