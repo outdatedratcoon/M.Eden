@@ -17,7 +17,7 @@ Serve the repository root with any static HTTP server (ES modules and import map
 - Version-4 saves persist locally and can be exported to JSON or imported on another browser/device. Simulation speed can be cycled from 1× to 3×.
 
 ## Controls
-- Drag in the scene to orbit the camera; tap a colony organism to inspect its dossier.
+- Drag in the scene to orbit the camera, pinch to zoom on touchscreens, or use the mouse wheel to zoom; tap a colony organism to inspect its dossier.
 - Expand hive spends biomass.
 - Send colony signal records a colony-wide pulse.
 - Explore frontier spends frontier knowledge to travel to another authored biome.
