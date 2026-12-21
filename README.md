@@ -3,7 +3,7 @@
 A mobile-first 3D colony and ecosystem simulation prototype.
 
 ## Run locally
-Serve the repository root with any static HTTP server (ES modules and import maps require HTTP rather than opening the file directly), then open `/` in a recent browser. Three.js is loaded from jsDelivr, so the first launch needs an internet connection. WebGL must be enabled.
+Serve the repository root with any static HTTP server (ES modules and import maps require HTTP rather than opening the file directly), then open `/` in a recent browser. Three.js is loaded from jsDelivr, so 3D rendering needs an internet connection and WebGL. If that renderer cannot load, the colony simulation now continues in a 2D-free simulation mode instead of failing to start.
 
 ## Current build: 0.8 — Species Niches & Carrion Food Web
 - GitHub Actions runs JavaScript syntax, source-integrity and deterministic ecology unit tests on pushes and pull requests.
