@@ -13,7 +13,7 @@ Serve the repository root with any static HTTP server (ES modules and import map
 - Plant cover responds to rainfall and grazer pressure. Carrion accumulates after deaths and is consumed by scavengers. Prey populations are constrained by habitat capacity, energy, age, and species-specific food niches. Successful hunts feed hunters and contribute to fitness.
 - The 3D scene renders distinct wild fauna silhouettes and egg pods alongside the colony.
 - Queen reproduction now follows an egg → facehugger → host gestation → chestburster → juvenile → adult sequence instead of spawning instant adult offspring.
-- Offspring combine genes from two high-fitness colony survivors with mutation; lineage IDs, parent identities and generation numbers persist in each dossier. Survival and environmental pressure influence fitness; resistance and adaptation genes now reduce oxygen and thermal stress.
+- Offspring combine genes from fitness-weighted survivors in the upper colony tier, favoring genetically distinct mates, with mutation; lineage IDs, parent identities and generation numbers persist in each dossier. Survival and environmental pressure influence fitness; resistance and adaptation genes now reduce oxygen and thermal stress.
 - Five authored biome archetypes, environmental conditions, frontier surveying, hive expansion, local autosave and capped offline progression.
 - Imported saves are bounded and normalized: malformed values, oversized populations, invalid genes, duplicate organism IDs and unsafe dossier text are sanitized; legacy saves receive missing prey and egg systems.
 - Version-5 saves persist locally and can be exported to JSON or imported on another browser/device. Simulation speed can be cycled from 1× to 3×.
@@ -32,7 +32,7 @@ This remains an evolving prototype, not a finished commercial game. Creature dec
 
 ## Build 0.8 engineering notes
 - Added a persistent carrion reserve: scavengers feed from it, while host deaths, hunts and natural prey deaths contribute to it.
-- Grazer pressure now drives plant-cover loss; burrowers respond more strongly to rainfall; prey reproduction is weighted by available food niches and species-specific population ceilings. Core food-niche selection and feeding rules are isolated in a pure module with deterministic unit tests.
+- Grazer pressure now drives plant-cover loss; burrowers respond more strongly to rainfall; prey reproduction is weighted by available food niches and species-specific population ceilings. Food-niche selection, feeding, environmental tolerance and breeder selection are isolated in a pure module with deterministic unit tests.
 
 ## Build 0.7 engineering notes
 - Added three fauna archetypes (grazer, burrower, scavenger) with different feeding, roaming and predator-avoidance behavior.
