@@ -5,14 +5,14 @@ A mobile-first 3D colony and ecosystem simulation prototype.
 ## Run locally
 Serve the repository root with any static HTTP server (ES modules and import maps require HTTP rather than opening the file directly), then open `/` in a recent browser. Three.js is loaded from jsDelivr, so the first launch needs an internet connection. WebGL must be enabled.
 
-## Current build: 0.5 — Reproduction Life Cycle
+## Current build: 0.6 — Heritable Lineages
 - Real-time Three.js cavern scene with procedural rock formations, crystals, lighting, fog, orbit controls and selectable colony organisms.
 - Individual organisms track needs, utility-scored priorities, energy, hunger, stress, health, personality traits, episodic memories, relationships and inherited genome values.
 - Workers forage; hunters pursue prey; prey move, flee nearby hunters, consume habitat capacity and reproduce when plant cover can support them.
 - Plant cover responds to rainfall and grazing pressure. Prey populations are constrained by habitat capacity, energy and age. Successful hunts feed hunters and contribute to fitness.
 - The 3D scene renders the wild prey population, egg pods and developing life-cycle stages alongside the colony.
 - Queen reproduction now follows an egg → facehugger → host gestation → chestburster → juvenile → adult sequence instead of spawning instant adult offspring.
-- Offspring inherit genes from a high-fitness survivor with mutation. Survival and environmental pressure influence fitness.
+- Offspring combine genes from two high-fitness colony survivors with mutation; lineage IDs, parent identities and generation numbers persist in each dossier. Survival and environmental pressure influence fitness.
 - Five authored biome archetypes, environmental conditions, frontier surveying, hive expansion, local autosave and capped offline progression.
 - Existing version-3 and version-4 colony saves are migrated to version 5 with initialized prey and egg systems.
 - Version-4 saves persist locally and can be exported to JSON or imported on another browser/device. Simulation speed can be cycled from 1× to 3×.
