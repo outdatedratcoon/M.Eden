@@ -29,7 +29,7 @@ function chooseGoal(c,near,worldData){let options=[
 ["socialize",near.length?c.sociability*.48:0],
 ["explore",c.curiosity*(c.trait==="curious"?1.15:.8)*(.35+c.genes.sense*.5)],
 ["forage",c.role==="Worker"?(s.biomass<30?2.4:s.biomass<70?1.8:s.biomass<110?.85:s.ecology.plantCover<.35?1.2:.35):.08],
-["hunt",c.role==="Hunter"?(s.prey.some(p=>p.alive)?Math.max(.35,c.hunger/75):.08):0],
+["hunt",c.role==="Hunter"?(s.prey.some(p=>p.alive)?Math.max(1.3,c.hunger/45):.08):0],
 ["guard nest",c.role==="Hunter"?.85:c.trait==="protective"?.7:.1],
 ["tend young",c.role==="Worker"&&s.creatures.some(x=>x.alive&&x.generation>0&&x.age<10)?.75:0],
 ["rest",c.stress/100*.8+c.injury/100]
@@ -46,7 +46,7 @@ if(c.goal==="explore"){s.knowledge+=.012*c.genes.sense;c.curiosity=clamp(c.curio
 if(c.goal==="socialize"&&near.length){let n=pick(near);bond(c,n,.18);c.stress=clamp(c.stress-.18,0,100)}
 if(c.goal==="guard nest"&&env.threat>.25){c.stress=clamp(c.stress-.12,0,100);c.fitness+=.001}
 if(c.goal==="tend young"){let young=alive.filter(x=>x.generation>0&&x.age<10).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];if(young){young.stress=clamp(young.stress-.4,0,100);young.health=clamp(young.health+.15,0,100);remember(c,"cared for young "+young.name,.7)}}
-let tx=.5+Math.sin(s.cycle*.012+c.id*2.13)*.35,ty=.5+Math.cos(s.cycle*.009+c.id*1.7)*.34;if(c.goal==="hunt"&&c.role==="Hunter"){let prey=s.prey.filter(q=>q.alive).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];if(prey){tx=prey.x;ty=prey.y}}if(c.goal==="explore"){tx=clamp(c.x+rand(-.2,.2),.04,.96);ty=clamp(c.y+rand(-.2,.2),.04,.96)}else if(c.goal==="socialize"&&near.length){tx=near[0].x;ty=near[0].y}else if(c.goal==="guard nest"){tx=.5;ty=.5}c.targetX=tx;c.targetY=ty;if(c.role!=="Queen"&&c.goal!=="recover"&&c.goal!=="rest"){let speed=(c.goal==="hunt"?.025:.0035)*(.5+c.genes.adapt);c.x=clamp(c.x+(tx-c.x)*speed+rand(-.002,.002),.04,.96);c.y=clamp(c.y+(ty-c.y)*speed+rand(-.002,.002),.04,.96)}
+let tx=.5+Math.sin(s.cycle*.012+c.id*2.13)*.35,ty=.5+Math.cos(s.cycle*.009+c.id*1.7)*.34;if(c.goal==="hunt"&&c.role==="Hunter"){let prey=s.prey.filter(q=>q.alive).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];if(prey){tx=prey.x;ty=prey.y}}if(c.goal==="explore"){tx=clamp(c.x+rand(-.2,.2),.04,.96);ty=clamp(c.y+rand(-.2,.2),.04,.96)}else if(c.goal==="socialize"&&near.length){tx=near[0].x;ty=near[0].y}else if(c.goal==="guard nest"){tx=.5;ty=.5}c.targetX=tx;c.targetY=ty;if(c.role!=="Queen"&&c.goal!=="recover"&&c.goal!=="rest"){let speed=(c.goal==="hunt"?.08:.0035)*(.5+c.genes.adapt);c.x=clamp(c.x+(tx-c.x)*speed+rand(-.002,.002),.04,.96);c.y=clamp(c.y+(ty-c.y)*speed+rand(-.002,.002),.04,.96)}
 if(c.health<=0){c.alive=false;log(c.name+" died. Its experiences remain in the colony's history.","alert");for(let other of alive)if(other.bonds[c.id]>25){other.stress=clamp(other.stress+12,0,100);remember(other,c.name+" is gone. I remember them.",1)}}
 c.fitness+=Math.max(0,c.health/100*.0008+c.energy/100*.0003-c.stress/100*.0002);
 }
