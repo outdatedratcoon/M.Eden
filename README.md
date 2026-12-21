@@ -5,7 +5,7 @@ A mobile-first 3D colony and ecosystem simulation prototype.
 ## Run locally
 Serve the repository root with any static HTTP server (ES modules and import maps require HTTP rather than opening the file directly), then open `/` in a recent browser. Three.js is loaded from jsDelivr, so the first launch needs an internet connection. WebGL must be enabled.
 
-## Current build: 0.7 — Living Ecology & Save Hardening
+## Current build: 0.8 — Species Niches & Carrion Food Web
 - GitHub Actions source validation is configured to run JavaScript syntax checks on pushes and pull requests.
 - Real-time Three.js cavern scene with procedural rock formations, crystals, lighting, fog, orbit controls, selectable colony organisms, distinct fauna models and detailed egg pods.
 - Individual organisms track needs, utility-scored priorities, energy, hunger, stress, health, personality traits, episodic memories, relationships and inherited genome values.
