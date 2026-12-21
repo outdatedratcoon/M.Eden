@@ -76,3 +76,13 @@ export function preyEnvironmentalDamage(kind, environment) {
   const thermalStress = Number.isFinite(temperature) ? Math.max(0, Math.abs(temperature - 21) - thermalBuffer) * 0.012 : 0;
   return (oxygenStress + thermalStress) * speciesFactor;
 }
+
+
+export function preyRecovery(kind, energy, environment) {
+  const reserves = Math.max(0, Math.min(100, Number(energy) || 0));
+  const oxygen = Number(environment?.oxygen);
+  const temperature = Number(environment?.temperature);
+  if (reserves < 65 || !Number.isFinite(oxygen) || !Number.isFinite(temperature)) return 0;
+  if (oxygen < 17 || Math.abs(temperature - 21) >= 10) return 0;
+  return kind === "burrower" ? 0.018 : kind === "scavenger" ? 0.009 : 0.012;
+}
