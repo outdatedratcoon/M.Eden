@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {environmentalDamage,foodForPrey,preyEnvironmentalDamage,selectBreedingPair,selectPreySpecies} from "../ecology.js";
+import {environmentalDamage,foodForPrey,preyEnvironmentalDamage,preyRecovery,selectBreedingPair,selectPreySpecies} from "../ecology.js";
 
 assert.ok(foodForPrey("grazer",.9,0)>foodForPrey("grazer",.2,0),"Grazers must benefit from plant cover");
 assert.ok(Math.abs(foodForPrey("burrower",.5,0)-.01375)<1e-10,"Burrower food must follow its plant-based detritus niche");
@@ -45,3 +45,11 @@ assert.ok(preyEnvironmentalDamage("burrower",{oxygen:10,temperature:38})<preyEnv
 assert.ok(preyEnvironmentalDamage("scavenger",{oxygen:10,temperature:38})>preyEnvironmentalDamage("grazer",{oxygen:10,temperature:38}),"Scavengers should be more sensitive to severe habitat stress");
 assert.equal(preyEnvironmentalDamage("unknown",{oxygen:10,temperature:38}),preyEnvironmentalDamage("grazer",{oxygen:10,temperature:38}),"Unknown species should use the baseline stress response");
 console.log("Wildlife survival tests passed: climate stress, species resilience and carrion-producing deaths.");
+
+
+assert.ok(preyRecovery("grazer",80,{oxygen:20,temperature:21})>0,"Well-fed prey should recover in a stable habitat");
+assert.equal(preyRecovery("grazer",40,{oxygen:20,temperature:21}),0,"Hungry prey should not recover");
+assert.equal(preyRecovery("grazer",80,{oxygen:12,temperature:21}),0,"Low oxygen should block recovery");
+assert.equal(preyRecovery("grazer",80,{oxygen:20,temperature:36}),0,"Extreme temperature should block recovery");
+assert.ok(preyRecovery("burrower",80,{oxygen:20,temperature:21})>preyRecovery("scavenger",80,{oxygen:20,temperature:21}),"Burrowers should recover faster in stable shelter");
+console.log("Wildlife recovery tests passed: food reserves, climate gating and species differences.");
