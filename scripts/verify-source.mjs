@@ -1,11 +1,11 @@
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 const [game,world,index]=await Promise.all(["game.js","world3d.js","index.html"].map(p=>readFile(p,"utf8")));
-const ids=new Set([...index.matchAll(/\\bid="([^"]+)"/g)].map(m=>m[1]));
-const refs=[...game.matchAll(/\\$\\("([^"]+)"\\)/g)].map(m=>m[1]);
+const ids=new Set([...index.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+const refs=[...game.matchAll(/\$\("([^"]+)"\)/g)].map(m=>m[1]);
 const missing=[...new Set(refs.filter(id=>!ids.has(id)))];
 assert.deepEqual(missing,[],"Every game.js DOM lookup must exist in index.html");
-for(const method of ["createPrey","createEgg","createCreature","sync","disposeObject"])assert.match(world,new RegExp("\\b"+method+"\\s*\\("),`ColonyWorld is missing ${method}()`);
-for(const token of ["function normalize(","function escapeHTML(","function stepEggs(","function importSave("])assert.ok(game.includes(token),`Missing core game function: ${token}`);
+for(const method of ["createPrey","createEgg","createCreature","sync","disposeObject"])assert.match(world,new RegExp("\\b"+method+"\\s*\\("),\`ColonyWorld is missing \${method}()\`);
+for(const token of ["function normalize(","function escapeHTML(","function stepEggs(","function importSave("])assert.ok(game.includes(token),\`Missing core game function: \${token}\`);
 assert.ok(game.includes("2*1024*1024"),"Save import must enforce the 2 MB size limit");
-console.log(`Source verification passed: ${ids.size} DOM IDs, ${refs.length} DOM lookups, required 3D and save systems present.`);
+console.log(\`Source verification passed: \${ids.size} DOM IDs, \${refs.length} DOM lookups, required 3D and save systems present.\`);
