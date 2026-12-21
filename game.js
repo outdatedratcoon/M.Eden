@@ -1,4 +1,3 @@
-import {ColonyWorld} from "./world3d.js";
 import {environmentalDamage,foodForPrey,selectBreedingPair,selectPreySpecies} from "./ecology.js";
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.floor(Math.random()*a.length)],rand=(a,b)=>a+Math.random()*(b-a),uid=()=>Math.random().toString(36).slice(2,9);
 const TRAITS=["cautious","curious","protective","restless","methodical","bold","solitary","social","empathetic","territorial","patient","adaptive"];
@@ -45,8 +44,8 @@ function normalize(input){
 }
 function loadSavedState(){for(const key of ["xeno-genesis-save-v5","xeno-genesis-save-v4","xeno-genesis-save-v3","xeno-genesis-save"]){try{let raw=localStorage.getItem(key);if(!raw)continue;let parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed)&&Array.isArray(parsed.creatures))return normalize(parsed)}catch{}}return fresh()}
 let s=loadSavedState();
-let selected=s.creatures.find(c=>c.alive)?.id??0,world;
-try{world=new ColonyWorld($("world3d"),id=>{selected=id;render()})}catch(e){$("world3d").innerHTML='<div class="muted" style="padding:25px">3D rendering could not start in this browser. Try a recent Safari or Chrome browser with WebGL enabled.</div>';console.error(e)}
+let selected=s.creatures.find(c=>c.alive)?.id??0,world,ColonyWorld;
+try{({ColonyWorld}=await import("./world3d.js"));world=new ColonyWorld($("world3d"),id=>{selected=id;render()})}catch(e){$("world3d").innerHTML='<div class="muted" style="padding:25px">3D rendering is unavailable. The colony simulation can still run; reconnect to load Three.js or use a browser with WebGL enabled.</div>';console.warn("3D renderer unavailable; continuing in simulation mode.",e)}
 function log(message,type=""){let entry={cycle:s.cycle,message,type};s.events.unshift(entry);s.events=s.events.slice(0,45);let el=document.createElement("div");el.className="event "+type;let b=document.createElement("b");b.textContent="C"+String(s.cycle).padStart(4,"0");el.append(b,document.createTextNode(" · "+message));$("events").prepend(el);while($("events").children.length>18)$("events").lastChild.remove()}
 function remember(c,text,importance=.5){let item={text,cycle:s.cycle,importance};if(!c.memory.some(m=>m.text===text))c.memory.unshift(item);c.memory=c.memory.slice(0,18)}
 function bond(a,b,delta){a.bonds[b.id]=clamp((a.bonds[b.id]||0)+delta,-100,100);b.bonds[a.id]=clamp((b.bonds[a.id]||0)+delta*.7,-100,100)}
