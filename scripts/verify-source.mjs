@@ -1,6 +1,6 @@
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
-const [game,world,index]=await Promise.all(["game.js","world3d.js","index.html"].map(p=>readFile(p,"utf8")));
+const [game,world,index,ecology]=await Promise.all(["game.js","world3d.js","index.html","ecology.js"].map(p=>readFile(p,"utf8")));
 const ids=new Set([...index.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
 const refs=[...game.matchAll(/\$\("([^"]+)"\)/g)].map(m=>m[1]);
 const missing=[...new Set(refs.filter(id=>!ids.has(id)))];
@@ -12,5 +12,6 @@ assert.ok(game.includes("trusted=near.filter"),"Creature decisions must account 
 assert.ok(game.includes("ecology.carrion"),"Food web must track and normalize carrion");
 assert.ok(game.includes('q.kind==="scavenger"'),"Scavengers must have a distinct carrion-based diet");
 assert.ok(game.includes("speciesCounts"),"Prey reproduction must respect species-specific population limits");
+assert.ok(game.includes("selectPreySpecies")&&ecology.includes("export function selectPreySpecies"),"Prey niche selection must use the tested ecology module");
 assert.ok(game.includes("2*1024*1024"),"Save import must enforce the 2 MB size limit");
 console.log("Source verification passed: "+ids.size+" DOM IDs, "+refs.length+" DOM lookups, required 3D and save systems present.");
