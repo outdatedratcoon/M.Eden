@@ -28,7 +28,7 @@ function chooseGoal(c,near,worldData){let options=[
 ["avoid danger",s.environment.threat*(c.trait==="bold"?.35:1.1)*(1-c.genes.resist*.4)],
 ["socialize",near.length?c.sociability*.48:0],
 ["explore",c.curiosity*(c.trait==="curious"?1.15:.8)*(.35+c.genes.sense*.5)],
-["forage",c.role==="Worker"?(s.ecology.plantCover<.35?1.2:.35):.08],
+["forage",c.role==="Worker"?(s.biomass<30?2.4:s.biomass<70?1.8:s.biomass<110?.85:s.ecology.plantCover<.35?1.2:.35):.08],
 ["hunt",c.role==="Hunter"?(s.prey.some(p=>p.alive)?Math.max(.35,c.hunger/75):.08):0],
 ["guard nest",c.role==="Hunter"?.85:c.trait==="protective"?.7:.1],
 ["tend young",c.role==="Worker"&&s.creatures.some(x=>x.alive&&x.generation>0&&x.age<10)?.75:0],
@@ -39,7 +39,7 @@ for(let c of alive){c.age+=.035;c.hunger=clamp(c.hunger+.13*c.genes.metabolism*1
 if(near.length&&Math.random()<c.sociability*.09){let friend=pick(near);bond(c,friend,(c.trait==="social"||c.trait==="empathetic")?1.2:.5);if(c.bonds[friend.id]>28&&Math.random()<.018)remember(c,"felt safe near "+friend.name,.8)}
 let previous=c.goal;c.goal=chooseGoal(c,near,p);if(previous!==c.goal&&Math.random()<.18)remember(c,"changed priority: "+c.goal,.35);
 if(c.goal==="eat"){c.hunger=clamp(c.hunger-2.4*p.food,0,100);s.biomass=Math.max(0,s.biomass-.055);c.energy=clamp(c.energy+.12,0,100)}
-if(c.goal==="forage"){let gathered=Math.min(.11*p.food,s.ecology.plantCover*.12);s.biomass=clamp(s.biomass+gathered*2,0,999);s.ecology.plantCover=clamp(s.ecology.plantCover-gathered*.08,0,1);c.hunger=clamp(c.hunger-.5-gathered*2,0,100)}
+if(c.goal==="forage"){let gathered=Math.min(.11*p.food,s.ecology.plantCover*.12);s.biomass=clamp(s.biomass+gathered*8,0,999);s.ecology.plantCover=clamp(s.ecology.plantCover-gathered*.08,0,1);c.hunger=clamp(c.hunger-.5-gathered*2,0,100)}
 if(c.goal==="hunt"&&c.role==="Hunter"){let prey=s.prey.filter(q=>q.alive).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];if(prey){let d=Math.hypot(prey.x-c.x,prey.y-c.y);c.targetX=prey.x;c.targetY=prey.y;if(d<.055){prey.alive=false;s.ecology.hunts++;s.ecology.preyDeaths++;c.hunger=clamp(c.hunger-42,0,100);c.energy=clamp(c.energy+22,0,100);c.fitness+=.025;remember(c,"made a successful kill in the hunting grounds",.9);log(c.name+" brought down a grazer. The colony fed.", "birth")}}}
 if(c.goal==="recover"||c.goal==="rest"){c.energy=clamp(c.energy+1.15,0,100);c.stress=clamp(c.stress-.65,0,100);c.injury=clamp(c.injury-.08,0,100)}
 if(c.goal==="explore"){s.knowledge+=.012*c.genes.sense;c.curiosity=clamp(c.curiosity+rand(-.0005,.001),.05,1)}
