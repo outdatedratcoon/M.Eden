@@ -13,7 +13,8 @@ Serve the repository root with any static HTTP server (ES modules and import map
 - The 3D scene renders the wild prey population as well as the colony.
 - Offspring inherit genes from a high-fitness survivor with mutation. Survival and environmental pressure influence fitness.
 - Five authored biome archetypes, environmental conditions, frontier surveying, hive expansion, local autosave and capped offline progression.
-- Existing version-3 colony saves are migrated to version 4 with an initialized prey ecosystem.\n- Version-4 saves persist locally and can be exported to JSON or imported on another browser/device. Simulation speed can be cycled from 1× to 3×.
+- Existing version-3 colony saves are migrated to version 4 with an initialized prey ecosystem.
+- Version-4 saves persist locally and can be exported to JSON or imported on another browser/device. Simulation speed can be cycled from 1× to 3×.
 
 ## Controls
 - Drag in the scene to orbit the camera; tap a colony organism to inspect its dossier.
