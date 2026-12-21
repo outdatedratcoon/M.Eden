@@ -10,6 +10,7 @@ for(const token of ["function normalize(","const escapeHTML=","function stepEggs
 assert.ok(game.includes("recent.some("),"Creature decisions must consult episodic memory");
 assert.ok(game.includes("trusted=near.filter"),"Creature decisions must account for trusted social bonds");
 assert.ok(game.includes("ecology.carrion"),"Food web must track and normalize carrion");
+assert.ok(game.includes("function loadSavedState()"),"Save loading must recover from a corrupt newest slot by checking older versions");
 assert.ok(game.includes('q.kind==="scavenger"'),"Scavengers must have a distinct carrion-based diet");
 assert.ok(game.includes("speciesCounts"),"Prey reproduction must respect species-specific population limits");
 assert.ok(game.includes("selectPreySpecies")&&ecology.includes("export function selectPreySpecies"),"Prey niche selection must use the tested ecology module");
