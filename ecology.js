@@ -65,3 +65,14 @@ export function selectBreedingPair(candidates, parentRoll = 0, mateRoll = 0) {
   const weights = alternatives.map(candidate => 0.1 + distance(candidate) * 3 + Math.max(0, Number(candidate.fitness) || 0) * 0.02);
   return [parent, pickWeighted(alternatives, weights, mateRoll)];
 }
+
+
+export function preyEnvironmentalDamage(kind, environment) {
+  const oxygen = Number(environment?.oxygen);
+  const temperature = Number(environment?.temperature);
+  const speciesFactor = kind === "burrower" ? 0.72 : kind === "scavenger" ? 1.08 : 1;
+  const thermalBuffer = kind === "burrower" ? 11 : kind === "scavenger" ? 8 : 9;
+  const oxygenStress = Number.isFinite(oxygen) ? Math.max(0, 15 - oxygen) * 0.022 : 0;
+  const thermalStress = Number.isFinite(temperature) ? Math.max(0, Math.abs(temperature - 21) - thermalBuffer) * 0.012 : 0;
+  return (oxygenStress + thermalStress) * speciesFactor;
+}
