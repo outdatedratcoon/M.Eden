@@ -16,7 +16,7 @@ function makeCreature(id,role="Worker",parent=null,mate=null){let genes=makeGeno
 function makePrey(id,kind=pick(["grazer","grazer","burrower","scavenger"])){return{id,kind,x:rand(.08,.92),y:rand(.08,.92),energy:rand(55,95),health:100,age:0,alive:true,panic:0}}
 function fresh(){let creatures=[makeCreature(0,"Queen"),...Array.from({length:8},(_,i)=>makeCreature(i+1,ROLES[i%ROLES.length]))];creatures[0].name="The Matriarch";return{version:5,seed:Math.floor(Math.random()*1e9),cycle:0,biomass:110,nodes:1,knowledge:0,planet:0,worlds:[0],paused:false,signal:0,creatures,prey:Array.from({length:24},(_,i)=>makePrey(i,i%6===0?"burrower":i%4===0?"scavenger":"grazer")),nextPreyId:24,eggs:[],nextEggId:0,events:[],lastSaved:Date.now(),environment:{temperature:21,oxygen:20.8,rain:0,threat:0},ecology:{plantCover:.72,preyBirths:0,preyDeaths:0,hunts:0},settings:{speed:1}}}
 const finite=(v,d=0,min=-1e6,max=1e6)=>clamp(Number.isFinite(Number(v))?Number(v):d,min,max);
-const safeText=(v,d="",max=120)=>String(v??d).replace(/[\\u0000-\\u001f\\u007f]/g,"").slice(0,max);
+const safeText=(v,d="",max=120)=>Array.from(String(v??d)).filter(ch=>ch.charCodeAt(0)>=32&&ch.charCodeAt(0)!==127).join("").slice(0,max);
 const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function normalize(input){
  if(!input||typeof input!=="object"||Array.isArray(input)||!Array.isArray(input.creatures))return fresh();
