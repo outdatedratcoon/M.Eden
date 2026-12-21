@@ -6,6 +6,6 @@ const refs=[...game.matchAll(/\$\("([^"]+)"\)/g)].map(m=>m[1]);
 const missing=[...new Set(refs.filter(id=>!ids.has(id)))];
 assert.deepEqual(missing,[],"Every game.js DOM lookup must exist in index.html");
 for(const method of ["createPrey","createEgg","createCreature","sync","disposeObject"])assert.match(world,new RegExp("\\b"+method+"\\s*\\("),"ColonyWorld is missing "+method+"()");
-for(const token of ["function normalize(","function escapeHTML(","function stepEggs(","function importSave("])assert.ok(game.includes(token),"Missing core game function: "+token);
+for(const token of ["function normalize(","const escapeHTML=","function stepEggs(","function importSave("])assert.ok(game.includes(token),"Missing core game function: "+token);
 assert.ok(game.includes("2*1024*1024"),"Save import must enforce the 2 MB size limit");
 console.log("Source verification passed: "+ids.size+" DOM IDs, "+refs.length+" DOM lookups, required 3D and save systems present.");
