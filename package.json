@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check game.js && node --check world3d.js && node scripts/verify-source.mjs"
+    "check": "node --check game.js && node --check world3d.js && node --check ecology.js && node scripts/test-ecology.mjs && node scripts/verify-source.mjs"
   }
 }
