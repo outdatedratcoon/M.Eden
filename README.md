@@ -6,7 +6,7 @@ A mobile-first 3D colony and ecosystem simulation prototype.
 Serve the repository root with any static HTTP server (ES modules and import maps require HTTP rather than opening the file directly), then open `/` in a recent browser. Three.js is loaded from jsDelivr, so the first launch needs an internet connection. WebGL must be enabled.
 
 ## Current build: 0.8 — Species Niches & Carrion Food Web
-- GitHub Actions source validation is configured to run JavaScript syntax checks on pushes and pull requests.
+- GitHub Actions runs JavaScript syntax, source-integrity and deterministic ecology unit tests on pushes and pull requests.
 - Real-time Three.js cavern scene with procedural rock formations, crystals, lighting, fog, orbit controls, selectable colony organisms, distinct fauna models and detailed egg pods.
 - Individual organisms track needs, utility-scored priorities, energy, hunger, stress, health, personality traits, episodic memories, relationships and inherited genome values.
 - Workers forage; hunters pursue prey; three wild fauna species (grazers, burrowers and scavengers) have distinct diets, energy, movement and threat-response profiles; scavengers consume carrion, while reproduction responds to plant cover, rainfall, carrion availability and species-specific population limits.
@@ -32,7 +32,7 @@ This remains an evolving prototype, not a finished commercial game. Creature dec
 
 ## Build 0.8 engineering notes
 - Added a persistent carrion reserve: scavengers feed from it, while host deaths, hunts and natural prey deaths contribute to it.
-- Grazer pressure now drives plant-cover loss; burrowers respond more strongly to rainfall; prey reproduction is weighted by available food niches and species-specific population ceilings.
+- Grazer pressure now drives plant-cover loss; burrowers respond more strongly to rainfall; prey reproduction is weighted by available food niches and species-specific population ceilings. Core food-niche selection and feeding rules are isolated in a pure module with deterministic unit tests.
 
 ## Build 0.7 engineering notes
 - Added three fauna archetypes (grazer, burrower, scavenger) with different feeding, roaming and predator-avoidance behavior.
