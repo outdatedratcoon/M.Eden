@@ -9,14 +9,14 @@ Serve the repository root with any static HTTP server (ES modules and import map
 - GitHub Actions source validation is configured to run JavaScript syntax checks on pushes and pull requests.
 - Real-time Three.js cavern scene with procedural rock formations, crystals, lighting, fog, orbit controls, selectable colony organisms, distinct fauna models and detailed egg pods.
 - Individual organisms track needs, utility-scored priorities, energy, hunger, stress, health, personality traits, episodic memories, relationships and inherited genome values.
-- Workers forage; hunters pursue prey; three wild fauna species (grazers, burrowers and scavengers) have distinct energy, movement and threat-response profiles and reproduce within habitat capacity.
-- Plant cover responds to rainfall and grazing pressure. Prey populations are constrained by habitat capacity, energy and age. Successful hunts feed hunters and contribute to fitness.
+- Workers forage; hunters pursue prey; three wild fauna species (grazers, burrowers and scavengers) have distinct diets, energy, movement and threat-response profiles; scavengers consume carrion, while reproduction responds to plant cover, rainfall, carrion availability and species-specific population limits.
+- Plant cover responds to rainfall and grazer pressure. Carrion accumulates after deaths and is consumed by scavengers. Prey populations are constrained by habitat capacity, energy, age, and species-specific food niches. Successful hunts feed hunters and contribute to fitness.
 - The 3D scene renders distinct wild fauna silhouettes and egg pods alongside the colony.
 - Queen reproduction now follows an egg → facehugger → host gestation → chestburster → juvenile → adult sequence instead of spawning instant adult offspring.
 - Offspring combine genes from two high-fitness colony survivors with mutation; lineage IDs, parent identities and generation numbers persist in each dossier. Survival and environmental pressure influence fitness.
 - Five authored biome archetypes, environmental conditions, frontier surveying, hive expansion, local autosave and capped offline progression.
 - Imported saves are bounded and normalized: malformed values, oversized populations, invalid genes, duplicate organism IDs and unsafe dossier text are sanitized; legacy saves receive missing prey and egg systems.
-- Version-4 saves persist locally and can be exported to JSON or imported on another browser/device. Simulation speed can be cycled from 1× to 3×.
+- Version-5 saves persist locally and can be exported to JSON or imported on another browser/device. Simulation speed can be cycled from 1× to 3×.
 
 ## Controls
 - Drag in the scene to orbit the camera, pinch to zoom on touchscreens, or use the mouse wheel to zoom; tap a colony organism to inspect its dossier.
@@ -29,6 +29,10 @@ Serve the repository root with any static HTTP server (ES modules and import map
 
 ## Honest limitations
 This remains an evolving prototype, not a finished commercial game. Creature decision-making is a transparent utility-based simulation, not sentience or human-level intelligence. The five worlds are authored biome templates with procedural cave dressing, not an unlimited planet generator. The ecosystem now has three differentiated fauna types, but it is still a compact food web rather than a large multi-trophic simulation. Creature models are procedural primitive meshes, not final production-quality organic rigs. No multiplayer, cloud saves, audio, cinematic campaign, or full franchise licensing is included. Real-device iPhone performance and browser runtime behavior still require hands-on testing.
+
+## Build 0.8 engineering notes
+- Added a persistent carrion reserve: scavengers feed from it, while host deaths, hunts and natural prey deaths contribute to it.
+- Grazer pressure now drives plant-cover loss; burrowers respond more strongly to rainfall; prey reproduction is weighted by available food niches and species-specific population ceilings.
 
 ## Build 0.7 engineering notes
 - Added three fauna archetypes (grazer, burrower, scavenger) with different feeding, roaming and predator-avoidance behavior.
