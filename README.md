@@ -9,9 +9,9 @@ Serve the repository root with any static HTTP server (ES modules and import map
 - GitHub Actions source validation is configured to run JavaScript syntax checks on pushes and pull requests.
 - Real-time Three.js cavern scene with procedural rock formations, crystals, lighting, fog, orbit controls and selectable colony organisms.
 - Individual organisms track needs, utility-scored priorities, energy, hunger, stress, health, personality traits, episodic memories, relationships and inherited genome values.
-- Workers forage; hunters pursue prey; prey move, flee nearby hunters, consume habitat capacity and reproduce when plant cover can support them.
+- Workers forage; hunters pursue prey; three wild fauna species (grazers, burrowers and scavengers) have distinct energy, movement and threat-response profiles and reproduce within habitat capacity.
 - Plant cover responds to rainfall and grazing pressure. Prey populations are constrained by habitat capacity, energy and age. Successful hunts feed hunters and contribute to fitness.
-- The 3D scene renders the wild prey population, egg pods and developing life-cycle stages alongside the colony.
+- The 3D scene renders distinct wild fauna silhouettes and egg pods alongside the colony.
 - Queen reproduction now follows an egg → facehugger → host gestation → chestburster → juvenile → adult sequence instead of spawning instant adult offspring.
 - Offspring combine genes from two high-fitness colony survivors with mutation; lineage IDs, parent identities and generation numbers persist in each dossier. Survival and environmental pressure influence fitness.
 - Five authored biome archetypes, environmental conditions, frontier surveying, hive expansion, local autosave and capped offline progression.
@@ -28,7 +28,7 @@ Serve the repository root with any static HTTP server (ES modules and import map
 - New world replaces the current local colony after confirmation.
 
 ## Honest limitations
-This remains an evolving prototype, not a finished commercial game. Creature decision-making is a transparent utility-based simulation, not sentience or human-level intelligence. The five worlds are authored biome templates with procedural cave dressing, not an unlimited planet generator. Prey are a simple grazer population rather than a fully simulated multi-species food web. Creature models are procedural primitive meshes, not final production-quality organic rigs. No multiplayer, cloud saves, audio, cinematic campaign, or full franchise licensing is included. Real-device iPhone performance and browser runtime behavior still require hands-on testing.
+This remains an evolving prototype, not a finished commercial game. Creature decision-making is a transparent utility-based simulation, not sentience or human-level intelligence. The five worlds are authored biome templates with procedural cave dressing, not an unlimited planet generator. The ecosystem now has three differentiated fauna types, but it is still a compact food web rather than a large multi-trophic simulation. Creature models are procedural primitive meshes, not final production-quality organic rigs. No multiplayer, cloud saves, audio, cinematic campaign, or full franchise licensing is included. Real-device iPhone performance and browser runtime behavior still require hands-on testing.
 
 ## Next engineering milestones
 1. Add spatial navigation, terrain obstacles, resource patches, more fauna and predator-prey dynamics.
