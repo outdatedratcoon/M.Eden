@@ -11,6 +11,7 @@ assert.ok(game.includes("recent.some("),"Creature decisions must consult episodi
 assert.ok(game.includes("trusted=near.filter"),"Creature decisions must account for trusted social bonds");
 assert.ok(game.includes("ecology.carrion"),"Food web must track and normalize carrion");
 assert.ok(game.includes("function loadSavedState()"),"Save loading must recover from a corrupt newest slot by checking older versions");
+assert.ok(game.includes("usedPreyIds")&&game.includes("usedEggIds"),"Imported prey and egg IDs must be normalized to unique identifiers");
 assert.ok(game.includes('await import("./world3d.js")'),"3D renderer loading must fail gracefully without stopping the simulation");
 assert.ok(game.includes('q.kind==="scavenger"'),"Scavengers must have a distinct carrion-based diet");
 assert.ok(game.includes("speciesCounts"),"Prey reproduction must respect species-specific population limits");
