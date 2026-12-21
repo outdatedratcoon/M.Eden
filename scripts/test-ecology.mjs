@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {foodForPrey,selectPreySpecies} from "../ecology.js";
 
 assert.ok(foodForPrey("grazer",.9,0)>foodForPrey("grazer",.2,0),"Grazers must benefit from plant cover");
-assert.equal(foodForPrey("burrower",.5,0),.01375,"Burrower food must follow its plant-based detritus niche");
+assert.ok(Math.abs(foodForPrey("burrower",.5,0)-.01375)<1e-10,"Burrower food must follow its plant-based detritus niche");
 assert.equal(foodForPrey("scavenger",0,0),0,"Scavengers cannot feed without carrion");
 assert.ok(foodForPrey("scavenger",0,10)>0,"Scavengers must gain food from carrion");
 assert.equal(foodForPrey("unknown",1,10),0,"Unknown fauna must not receive a diet");
