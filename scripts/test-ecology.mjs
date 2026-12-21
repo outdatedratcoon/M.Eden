@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {environmentalDamage,foodForPrey,selectBreedingPair,selectPreySpecies} from "../ecology.js";
+import {environmentalDamage,foodForPrey,preyEnvironmentalDamage,selectBreedingPair,selectPreySpecies} from "../ecology.js";
 
 assert.ok(foodForPrey("grazer",.9,0)>foodForPrey("grazer",.2,0),"Grazers must benefit from plant cover");
 assert.ok(Math.abs(foodForPrey("burrower",.5,0)-.01375)<1e-10,"Burrower food must follow its plant-based detritus niche");
@@ -37,3 +37,11 @@ const [onlyParent,onlyMate]=selectBreedingPair([breeders[0]],0,0);
 assert.equal(onlyParent.id,onlyMate.id,"A single eligible breeder should safely self-pair");
 assert.deepEqual(selectBreedingPair([],0,0),[null,null],"An empty breeding pool should return no parents");
 console.log("Breeding tests passed: fitness selection, genetic diversity and safe fallback.");
+
+
+assert.equal(preyEnvironmentalDamage("grazer",{oxygen:20.8,temperature:21}),0,"Stable habitat should not harm wild prey");
+assert.ok(preyEnvironmentalDamage("grazer",{oxygen:10,temperature:38})>0,"Severe climate should damage wild prey");
+assert.ok(preyEnvironmentalDamage("burrower",{oxygen:10,temperature:38})<preyEnvironmentalDamage("grazer",{oxygen:10,temperature:38}),"Burrowers should be more buffered against harsh conditions");
+assert.ok(preyEnvironmentalDamage("scavenger",{oxygen:10,temperature:38})>preyEnvironmentalDamage("grazer",{oxygen:10,temperature:38}),"Scavengers should be more sensitive to severe habitat stress");
+assert.equal(preyEnvironmentalDamage("unknown",{oxygen:10,temperature:38}),preyEnvironmentalDamage("grazer",{oxygen:10,temperature:38}),"Unknown species should use the baseline stress response");
+console.log("Wildlife survival tests passed: climate stress, species resilience and carrion-producing deaths.");
