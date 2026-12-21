@@ -14,5 +14,6 @@ assert.ok(game.includes("function loadSavedState()"),"Save loading must recover 
 assert.ok(game.includes('q.kind==="scavenger"'),"Scavengers must have a distinct carrion-based diet");
 assert.ok(game.includes("speciesCounts"),"Prey reproduction must respect species-specific population limits");
 assert.ok(game.includes("selectPreySpecies")&&ecology.includes("export function selectPreySpecies"),"Prey niche selection must use the tested ecology module");
+assert.ok(game.includes("environmentalDamage")&&ecology.includes("export function environmentalDamage"),"Inherited habitat tolerance must affect survival through tested ecology rules");
 assert.ok(game.includes("2*1024*1024"),"Save import must enforce the 2 MB size limit");
 console.log("Source verification passed: "+ids.size+" DOM IDs, "+refs.length+" DOM lookups, required 3D and save systems present.");
