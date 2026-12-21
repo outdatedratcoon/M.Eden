@@ -29,3 +29,13 @@ export function selectPreySpecies({ plantCover, rain, carrion, speciesCounts, ca
   }
   return niches.find(niche => niche.weight > 0)?.kind ?? null;
 }
+
+export function environmentalDamage(genes, environment) {
+  const resist = Math.max(0, Math.min(1, Number(genes?.resist) || 0));
+  const adapt = Math.max(0, Math.min(1, Number(genes?.adapt) || 0));
+  const oxygen = Number(environment?.oxygen);
+  const temperature = Number(environment?.temperature);
+  const oxygenStress = Number.isFinite(oxygen) ? Math.max(0, 16 - oxygen) * 0.035 * (1 - resist * 0.65) : 0;
+  const thermalStress = Number.isFinite(temperature) ? Math.max(0, Math.abs(temperature - 21) - 5) * 0.018 * (1 - adapt * 0.6) : 0;
+  return oxygenStress + thermalStress;
+}
