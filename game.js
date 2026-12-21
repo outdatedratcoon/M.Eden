@@ -43,7 +43,8 @@ function normalize(input){
  s.settings=s.settings&&typeof s.settings==="object"?s.settings:{};s.settings.speed=clamp(Math.round(finite(s.settings.speed,1,1,3)),1,3);s.lastSaved=finite(s.lastSaved,Date.now(),0,Date.now()+60000);
  return s;
 }
-let s;try{s=normalize(JSON.parse(localStorage.getItem("xeno-genesis-save-v5"))||JSON.parse(localStorage.getItem("xeno-genesis-save-v4"))||JSON.parse(localStorage.getItem("xeno-genesis-save-v3"))||JSON.parse(localStorage.getItem("xeno-genesis-save")))}catch{s=fresh()}
+function loadSavedState(){for(const key of ["xeno-genesis-save-v5","xeno-genesis-save-v4","xeno-genesis-save-v3","xeno-genesis-save"]){try{let raw=localStorage.getItem(key);if(!raw)continue;let parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed)&&Array.isArray(parsed.creatures))return normalize(parsed)}catch{}}return fresh()}
+let s=loadSavedState();
 let selected=s.creatures.find(c=>c.alive)?.id??0,world;
 try{world=new ColonyWorld($("world3d"),id=>{selected=id;render()})}catch(e){$("world3d").innerHTML='<div class="muted" style="padding:25px">3D rendering could not start in this browser. Try a recent Safari or Chrome browser with WebGL enabled.</div>';console.error(e)}
 function log(message,type=""){let entry={cycle:s.cycle,message,type};s.events.unshift(entry);s.events=s.events.slice(0,45);let el=document.createElement("div");el.className="event "+type;let b=document.createElement("b");b.textContent="C"+String(s.cycle).padStart(4,"0");el.append(b,document.createTextNode(" · "+message));$("events").prepend(el);while($("events").children.length>18)$("events").lastChild.remove()}
