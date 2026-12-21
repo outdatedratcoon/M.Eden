@@ -18,6 +18,8 @@ assert.ok(game.includes("speciesCounts"),"Prey reproduction must respect species
 assert.ok(game.includes("selectPreySpecies")&&ecology.includes("export function selectPreySpecies"),"Prey niche selection must use the tested ecology module");
 assert.ok(game.includes("environmentalDamage")&&ecology.includes("export function environmentalDamage"),"Inherited habitat tolerance must affect survival through tested ecology rules");
 assert.ok(game.includes("preyEnvironmentalDamage")&&ecology.includes("export function preyEnvironmentalDamage"),"Wild prey health must respond to habitat stress through tested ecology rules");
+assert.ok(game.includes("s.ecology.carrion=clamp(s.ecology.carrion+.14"),"Colony deaths must contribute to the carrion food web");
+assert.ok(game.includes('" brought down a "+prey.kind'),"Hunt records must identify the actual prey species");
 assert.ok(game.includes("selectBreedingPair")&&ecology.includes("export function selectBreedingPair"),"Queen reproduction must use fitness- and diversity-aware parent selection");
 assert.ok(game.includes("2*1024*1024"),"Save import must enforce the 2 MB size limit");
 console.log("Source verification passed: "+ids.size+" DOM IDs, "+refs.length+" DOM lookups, required 3D and save systems present.");
