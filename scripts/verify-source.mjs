@@ -9,5 +9,8 @@ for(const method of ["createPrey","createEgg","createCreature","sync","disposeOb
 for(const token of ["function normalize(","const escapeHTML=","function stepEggs(","function importSave("])assert.ok(game.includes(token),"Missing core game function: "+token);
 assert.ok(game.includes("recent.some("),"Creature decisions must consult episodic memory");
 assert.ok(game.includes("trusted=near.filter"),"Creature decisions must account for trusted social bonds");
+assert.ok(game.includes("ecology.carrion"),"Food web must track and normalize carrion");
+assert.ok(game.includes('q.kind==="scavenger"'),"Scavengers must have a distinct carrion-based diet");
+assert.ok(game.includes("speciesCounts"),"Prey reproduction must respect species-specific population limits");
 assert.ok(game.includes("2*1024*1024"),"Save import must enforce the 2 MB size limit");
 console.log("Source verification passed: "+ids.size+" DOM IDs, "+refs.length+" DOM lookups, required 3D and save systems present.");
