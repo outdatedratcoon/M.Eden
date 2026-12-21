@@ -39,3 +39,29 @@ export function environmentalDamage(genes, environment) {
   const thermalStress = Number.isFinite(temperature) ? Math.max(0, Math.abs(temperature - 21) - 5) * 0.018 * (1 - adapt * 0.6) : 0;
   return oxygenStress + thermalStress;
 }
+
+export function selectBreedingPair(candidates, parentRoll = 0, mateRoll = 0) {
+  if (!Array.isArray(candidates) || candidates.length === 0) return [null, null];
+  const ranked = [...candidates].filter(candidate => candidate && typeof candidate === "object")
+    .sort((a, b) => (Number(b.fitness) || 0) - (Number(a.fitness) || 0));
+  if (!ranked.length) return [null, null];
+  const pool = ranked.slice(0, Math.max(1, Math.ceil(ranked.length * 0.6)));
+  const pickWeighted = (items, weights, roll) => {
+    const total = weights.reduce((sum, weight) => sum + weight, 0);
+    if (!(total > 0)) return items[0];
+    let cursor = Math.max(0, Math.min(0.999999999, Number(roll) || 0)) * total;
+    for (let i = 0; i < items.length; i++) {
+      cursor -= weights[i];
+      if (cursor < 0) return items[i];
+    }
+    return items[items.length - 1];
+  };
+  const parent = pickWeighted(pool, pool.map(candidate => Math.max(0.05, (Number(candidate.fitness) || 0) + 0.1)), parentRoll);
+  const alternatives = pool.filter(candidate => candidate !== parent);
+  if (!alternatives.length) return [parent, parent];
+  const geneKeys = ["adapt", "sense", "resist", "social", "metabolism", "size"];
+  const distance = candidate => geneKeys.reduce((sum, key) =>
+    sum + Math.abs((Number(parent.genes?.[key]) || 0.5) - (Number(candidate.genes?.[key]) || 0.5)), 0) / geneKeys.length;
+  const weights = alternatives.map(candidate => 0.1 + distance(candidate) * 3 + Math.max(0, Number(candidate.fitness) || 0) * 0.02);
+  return [parent, pickWeighted(alternatives, weights, mateRoll)];
+}
